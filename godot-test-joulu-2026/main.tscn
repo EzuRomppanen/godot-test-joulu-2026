@@ -1,16 +1,36 @@
 [gd_scene format=3 uid="uid://d3b5ep6lhti5r"]
 
 [ext_resource type="PackedScene" uid="uid://cvb8np5rg13c" path="res://carplayer.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://di53mhyeatwiu" path="res://manager.gd" id="2_0xm2m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(0.21980542, 1, 0.28227317, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
+size = Vector3(38.82135, 1, 37.685535)
 
 [node name="Node3D" type="Node3D" unique_id=988116880]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1819172834]
-transform = Transform3D(0.9995574, 0.029750008, 0, -0.029750008, 0.9995574, 0, 0, 0, 1, -1.1705226, 1.6818618, -1.3682632)
+transform = Transform3D(0.9995574, 0.029750008, 0, -0.029750008, 0.9995574, 0, 0, 0, 1, -0.5820168, 0.79650295, -1.2613521)
 use_collision = true
-size = Vector3(20, 0.001, 20)
-
-[node name="car" parent="." unique_id=1753759645 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9478288, 2.2345207, 3.3741622)
+size = Vector3(20, 0.2, 20)
+material = SubResource("StandardMaterial3D_0xm2m")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1749175739]
-transform = Transform3D(1, 0, 0, 0, 0.18850903, 0.98207146, 0, -0.98207146, 0.18850903, 1.4947689, 3.2849352, 4.507568)
+transform = Transform3D(1, 0, 0, 0, 0.18850903, 0.98207146, 0, -0.98207146, 0.18850903, 2.163777, 2.7399313, 3.6464114)
+
+[node name="car" parent="." unique_id=1753759645 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5115015, 0.9944483, 2.9863257)
+
+[node name="Node3D" type="Node3D" parent="." unique_id=419988640]
+script = ExtResource("2_0xm2m")
+
+[node name="water" type="Area3D" parent="." unique_id=469280202]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="water" unique_id=94555981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9225082, 0, -3.461401)
+shape = SubResource("BoxShape3D_0xm2m")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="water" unique_id=1212752944]
+size = Vector3(80, 1, 80)
