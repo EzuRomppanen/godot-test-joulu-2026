@@ -37,5 +37,5 @@ shape = SubResource("BoxShape3D_w8i0y")
 script = ExtResource("3_6y3cv")
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="." index="4" unique_id=1110074584]
-visibility_aabb = AABB(0, 0, 1, 0, 0, 0)
+visibility_aabb = AABB(0, 2, 1, 0, 0, 0)
 mesh = SubResource("QuadMesh_a2lov")
