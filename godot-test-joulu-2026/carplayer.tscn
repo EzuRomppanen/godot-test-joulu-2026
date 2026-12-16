@@ -7,15 +7,35 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_w8i0y"]
 size = Vector3(1, 0.6334305, 0.97753906)
 
+[sub_resource type="Gradient" id="Gradient_w8i0y"]
+offsets = PackedFloat32Array(0, 0.4)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t6dgv"]
+gradient = SubResource("Gradient_w8i0y")
+fill = 1
+fill_from = Vector2(0.5365854, 0.54268295)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udh2r"]
+transparency = 1
+albedo_texture = SubResource("GradientTexture2D_t6dgv")
+
+[sub_resource type="QuadMesh" id="QuadMesh_a2lov"]
+material = SubResource("StandardMaterial3D_udh2r")
+
 [node name="car" unique_id=1753759645 instance=ExtResource("1_n3rfm")]
 script = ExtResource("2_w8i0y")
 
-[node name="Node3D" type="Node3D" parent="." index="1" unique_id=1575552388]
-script = ExtResource("3_6y3cv")
-
-[node name="Camera3D" type="Camera3D" parent="." index="2" unique_id=59061041]
+[node name="Camera3D" type="Camera3D" parent="." index="0" unique_id=59061041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07051876, 0.47986615, 1.4427178)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="3" unique_id=1989556294]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2" unique_id=1989556294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33379745, 0.011230469)
 shape = SubResource("BoxShape3D_w8i0y")
+
+[node name="Node3D" type="Node3D" parent="." index="3" unique_id=1575552388]
+script = ExtResource("3_6y3cv")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." index="4" unique_id=1110074584]
+visibility_aabb = AABB(0, 0, 1, 0, 0, 0)
+mesh = SubResource("QuadMesh_a2lov")
