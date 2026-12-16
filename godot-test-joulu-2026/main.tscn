@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d3b5ep6lhti5r"]
+
+[ext_resource type="PackedScene" uid="uid://cvb8np5rg13c" path="res://carplayer.tscn" id="1_ig7tw"]
+
+[node name="Node3D" type="Node3D" unique_id=988116880]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1819172834]
+transform = Transform3D(0.9995574, 0.029750008, 0, -0.029750008, 0.9995574, 0, 0, 0, 1, -1.1705226, 1.6818618, -1.3682632)
+use_collision = true
+size = Vector3(20, 0.001, 20)
+
+[node name="car" parent="." unique_id=1753759645 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9478288, 2.2345207, 3.3741622)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1749175739]
+transform = Transform3D(1, 0, 0, 0, 0.18850903, 0.98207146, 0, -0.98207146, 0.18850903, 1.4947689, 3.2849352, 4.507568)
